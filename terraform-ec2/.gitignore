@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.tfvars
+crash.log
+
+# AWS CLI
+awscliv2.zip
+aws/
+
+# Local files
+*.log
+*.backup

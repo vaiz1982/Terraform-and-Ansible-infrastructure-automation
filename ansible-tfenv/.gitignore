@@ -1,0 +1,9 @@
+# Ansible
+*.retry
+ansible.log
+*.log
+__pycache__/
+*.pyc
+inventory.ini
+*.pem
+.vault-pass

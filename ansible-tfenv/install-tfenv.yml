@@ -1,0 +1,50 @@
+---
+- name: Install tfenv and Terraform on Ubuntu
+  hosts: localhost
+  connection: local
+  vars:
+    terraform_version: "latest"
+
+  tasks:
+    - name: Update apt cache
+      become: yes
+      apt:
+        update_cache: yes
+
+    - name: Install dependencies
+      become: yes
+      apt:
+        name:
+          - git
+          - unzip
+          - curl
+        state: present
+
+    - name: Clone tfenv repository
+      git:
+        repo: https://github.com/tfutils/tfenv.git
+        dest: "{{ ansible_env.HOME }}/.tfenv"
+        depth: 1
+
+    - name: Add tfenv to PATH
+      lineinfile:
+        path: "{{ ansible_env.HOME }}/.bashrc"
+        line: 'export PATH="$HOME/.tfenv/bin:$PATH"'
+        create: yes
+        state: present
+
+    - name: Install latest Terraform
+      shell: |
+        export PATH="$HOME/.tfenv/bin:$PATH"
+        ~/.tfenv/bin/tfenv install latest
+        ~/.tfenv/bin/tfenv use latest
+      args:
+        executable: /bin/bash
+
+    - name: Verify Terraform installation
+      command: "{{ ansible_env.HOME }}/.tfenv/bin/terraform version"
+      register: terraform_version
+
+    - name: Show Terraform version
+      debug:
+        msg: "{{ terraform_version.stdout }}"
